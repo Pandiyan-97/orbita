@@ -1,37 +1,118 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 320px;
+    overflow: hidden;
+    color: #fff;
+    background: var(--color-navy);
 }
 
-.hero {
-  position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+.hero .hero-bg {
+    position: absolute;
+    inset: 0;
+}
+
+.hero .hero-bg picture,
+.hero .hero-bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.hero .hero-bg img {
+    object-fit: cover;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgb(11 31 58 / 85%),
+        rgb(11 31 58 / 35%)
+    );
+}
+
+.hero .hero-content {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-m);
 }
 
 .hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+    margin: 0 0 var(--space-s);
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 1.1;
+    color: #fff;
 }
 
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+.hero p {
+    max-width: 36rem;
+    margin: 0 0 var(--space-m);
+    font-size: 1.125rem;
 }
 
-.hero img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
+.hero .button-container {
+    display: inline-block;
+    margin: 0 var(--space-s) var(--space-s) 0;
 }
 
+.hero a.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+}
+
+.hero a.button:not(.secondary) {
+    color: var(--color-navy);
+    background: var(--color-coral);
+    border-color: var(--color-coral);
+}
+
+.hero a.button.secondary {
+    color: #fff;
+    background: transparent;
+    border-color: #fff;
+}
+
+/* variants */
+.hero.compact {
+    min-height: 200px;
+}
+
+/* tablet */
+@media (width >= 600px) {
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero.compact {
+        min-height: 240px;
+    }
+
+    .hero .hero-content {
+        padding: var(--space-xxl) var(--space-l);
+    }
+}
+
+/* desktop */
 @media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
-  }
+    .hero {
+        min-height: 520px;
+    }
+
+    .hero.compact {
+        min-height: 280px;
+    }
+
+    .hero .hero-content {
+        padding: var(--space-xxl) var(--space-xl);
+    }
 }
