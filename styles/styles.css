@@ -23,11 +23,11 @@
 
     /* colors */
     --background-color: #fff;
-    --light-color: var(--color-light);
-    --dark-color: var(--color-navy);
-    --text-color: var(--color-ink);
-    --link-color: #007a73;
-    --link-hover-color: #00544f;
+    --light-color: #f5f5f5;
+    --dark-color: #111;
+    --text-color: #111;
+    --link-color: #111;
+    --link-hover-color: #444;
 
     /* fonts */
     --body-font-family: roboto, roboto-fallback, sans-serif;
@@ -276,18 +276,29 @@ main .section.highlight {
 
 /* Orbita addition: dark section style */
 main .section.dark {
-    background-color: var(--color-navy);
+    background-color: #111;
     color: #fff;
     margin: 0;
     padding: 40px 0;
 }
 
 main .section.dark a:any-link:not(.button) {
-    color: var(--color-teal);
+    color: #fff;
+    text-decoration: underline;
 }
 
 main .section.dark h1,
 main .section.dark h2,
 main .section.dark h3 {
     color: #fff;
+}
+
+main .section.dark a.button:any-link {
+    background-color: #fff;
+    color: #111;
+}
+
+main .section.dark a.button:any-link:hover {
+    background-color: #e6e6e6;
+    color: #111;
 }

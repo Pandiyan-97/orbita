@@ -5,7 +5,7 @@
     min-height: 320px;
     overflow: hidden;
     color: #fff;
-    background: var(--color-navy);
+    background: #111;
 }
 
 .hero .hero-bg {
@@ -28,11 +28,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgb(11 31 58 / 85%),
-        rgb(11 31 58 / 35%)
-    );
+    background: linear-gradient(90deg, rgb(0 0 0 / 80%), rgb(0 0 0 / 35%));
 }
 
 .hero .hero-content {
@@ -56,6 +52,12 @@
     max-width: 36rem;
     margin: 0 0 var(--space-m);
     font-size: 1.125rem;
+    color: #fff;
+}
+
+.hero a:any-link:not(.button) {
+    color: #fff;
+    text-decoration: underline;
 }
 
 .hero .button-container {
@@ -70,15 +72,31 @@
     margin: 0;
 }
 
+/* primary: white button, black text */
 .hero a.button:not(.secondary) {
-    color: var(--color-navy);
-    background: var(--color-coral);
-    border-color: var(--color-coral);
+    color: #111;
+    background: #fff;
+    border-color: #fff;
 }
 
+.hero a.button:not(.secondary):hover,
+.hero a.button:not(.secondary):focus {
+    color: #111;
+    background: #e6e6e6;
+    border-color: #e6e6e6;
+}
+
+/* secondary: white outline, white text */
 .hero a.button.secondary {
     color: #fff;
     background: transparent;
+    border-color: #fff;
+}
+
+.hero a.button.secondary:hover,
+.hero a.button.secondary:focus {
+    color: #fff;
+    background: rgb(255 255 255 / 15%);
     border-color: #fff;
 }
 

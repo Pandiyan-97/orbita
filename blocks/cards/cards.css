@@ -1,27 +1,61 @@
+/* Base styles: phones (one card per row) */
 .cards > ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
-}
-
-.cards .cards-card-body {
-  margin: 16px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #dadada;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--background-color);
 }
 
 .cards .cards-card-image {
-  line-height: 0;
+    line-height: 0;
 }
 
-.cards > ul > li img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+.cards .cards-card-image img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.cards .cards-card-body {
+    flex: 1;
+    padding: 16px;
+}
+
+.cards .cards-card-body p {
+    margin: 0 0 12px;
+}
+
+.cards .cards-card-body p:last-child {
+    margin-bottom: 0;
+}
+
+.cards .cards-card-body strong {
+    display: block;
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+}
+
+/* Tablets: two cards per row */
+@media (min-width: 600px) {
+    .cards > ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktops: three cards per row */
+@media (min-width: 900px) {
+    .cards > ul {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
