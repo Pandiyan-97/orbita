@@ -1,0 +1,50 @@
+.tabs .tabs-list {
+    display: flex;
+    overflow-x: auto;
+    box-shadow: inset 0 -2px 0 #dadada;
+}
+
+.tabs .tabs-tab {
+    flex-shrink: 0;
+    padding: 12px 20px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tabs .tabs-tab[aria-selected="true"] {
+    border-bottom-color: var(--link-color, #0a5cff);
+    color: var(--link-color, #0a5cff);
+}
+
+.tabs .tabs-panel {
+    padding: 24px 0;
+}
+
+.tabs .tabs-panel[hidden] {
+    display: none;
+}
+
+.tabs .tabs-panel p {
+    margin: 0 0 12px;
+}
+
+.tabs .tabs-panel p:last-child {
+    margin-bottom: 0;
+}
+
+/* Desktops: roomier tabs and panels */
+@media (min-width: 900px) {
+    .tabs .tabs-tab {
+        padding: 14px 28px;
+        font-size: 1.125rem;
+    }
+
+    .tabs .tabs-panel {
+        padding: 32px 0;
+    }
+}
