@@ -1,18 +1,15 @@
 export default function decorate(block) {
-  const cols = [...block.firstElementChild.children];
-  block.classList.add(`columns-${cols.length}-cols`);
+  const firstRow = block.firstElementChild;
+  const cellCount = firstRow ? firstRow.children.length : 0;
+  block.classList.add(`columns-${cellCount}-cols`);
 
-  // setup image columns
   [...block.children].forEach((row) => {
-    [...row.children].forEach((col) => {
-      const pic = col.querySelector('picture');
-      if (pic) {
-        const picWrapper = pic.closest('div');
-        if (picWrapper && picWrapper.children.length === 1) {
-          // picture is only content in column
-          picWrapper.classList.add('columns-img-col');
-        }
-      }
+    [...row.children].forEach((cell) => {
+      const hasPicture = cell.querySelector("picture");
+      const hasText = cell.textContent.trim() !== "";
+      cell.classList.add(
+        hasPicture && !hasText ? "columns-img-col" : "columns-text-col",
+      );
     });
   });
 }
