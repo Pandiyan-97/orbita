@@ -59,3 +59,16 @@
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
+/* Highlight variant */
+.cards.highlight > ul > li {
+    background-color: var(--dark-color, #1a1a2e);
+    color: #fff;
+    border-color: transparent;
+    border-top: 4px solid var(--link-color, #0a5cff);
+}
+
+.cards.highlight .cards-card-body a:any-link {
+    color: #fff;
+    text-decoration: underline;
+}
